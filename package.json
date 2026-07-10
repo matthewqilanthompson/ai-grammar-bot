@@ -1,0 +1,38 @@
+{
+  "name": "grammar-bot",
+  "version": "1.0.0",
+  "description": "AI-powered grammar correction Discord bot - Node.js migration from Python",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js",
+    "dev": "nodemon index.js",
+    "migrate:preview": "node scripts/migrate-from-python.js --dry-run",
+    "migrate:run": "node scripts/migrate-from-python.js --yes",
+    "test": "jest"
+  },
+  "keywords": [
+    "discord",
+    "bot",
+    "grammar",
+    "openai",
+    "ai"
+  ],
+  "author": "Matthew Thompson",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "discobase": "^1.0.7",
+    "discord.js": "^14.26.2",
+    "dotenv": "^17.4.2",
+    "mongodb": "^7.1.1",
+    "mongoose": "^9.4.1",
+    "openai": "^6.34.0"
+  },
+  "devDependencies": {
+    "jest": "^30.3.0"
+  },
+  "overrides": {
+    "undici": "^6.23.0"
+  }
+}

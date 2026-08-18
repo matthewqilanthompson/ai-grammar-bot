@@ -34,3 +34,7 @@ build/
 
 # Local server/channel config (use config.example.json)
 config.json
+
+# Local Claude Code / repo-memory state - not for the public repo
+.claude/
+memory/

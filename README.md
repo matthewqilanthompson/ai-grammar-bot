@@ -1,5 +1,9 @@
 # AI Grammar Bot
 
+> **Status: finished project, archived (November 2026).** The bot is no longer running and this
+> repository is read-only. The code and its 98 automated tests are kept as a portfolio record;
+> dependencies are not being updated.
+
 An AI-powered Discord bot that gives context-aware grammar feedback to help users improve their writing — built in Node.js with cost-monitored OpenAI usage, MongoDB persistence (with a JSON fallback), and a gamified engagement layer. Migrated from an earlier Python implementation.
 
 > Educational tool: it watches configured channels, analyzes messages for grammar/spelling/style errors using an LLM, and posts constructive corrections — while tracking API cost, respecting per-user rate limits, and filtering common secret and PII patterns before anything is sent to the AI.

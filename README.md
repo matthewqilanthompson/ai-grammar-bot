@@ -2,14 +2,14 @@
 
 An AI-powered Discord bot that gives context-aware grammar feedback to help users improve their writing — built in Node.js with cost-monitored OpenAI usage, MongoDB persistence (with a JSON fallback), and a gamified engagement layer. Migrated from an earlier Python implementation.
 
-> Educational tool: it watches configured channels, analyzes messages for grammar/spelling/style errors using an LLM, and posts constructive corrections — while tracking API cost, respecting per-user rate limits, and never forwarding sensitive information to the AI.
+> Educational tool: it watches configured channels, analyzes messages for grammar/spelling/style errors using an LLM, and posts constructive corrections — while tracking API cost, respecting per-user rate limits, and filtering common secret and PII patterns before anything is sent to the AI.
 
 ---
 
 ## Key features
 
 - **Context-aware AI grammar analysis** — uses the OpenAI API with a carefully engineered prompt that distinguishes genuine errors from intentional casual language (slang, internet speak), classifies each error (grammar, spelling, punctuation, capitalization, typography, style), and explains *why* each correction is made.
-- **Cost-aware AI usage** — a `BudgetMonitor` service tracks estimated OpenAI spend and enforces **daily and monthly budget limits**, automatically pausing AI calls when a limit is reached. Production API usage that can't run away with your bill.
+- **Cost-aware AI usage** — a `BudgetMonitor` service tracks estimated OpenAI spend and enforces **daily and monthly budget limits**, automatically pausing AI calls when a limit is reached.
 - **Resilient persistence** — connects to **MongoDB** (via Mongoose) for user stats, daily statistics, and budget tracking, and **gracefully falls back to local JSON storage** if the database is unavailable — so the bot keeps running either way.
 - **Per-user rate limiting** — an independent, configurable cooldown per user prevents spam and controls cost.
 - **Privacy by design** — a `containsSensitiveInfo` filter blocks messages containing secrets or PII (API keys, AWS/Stripe/GitHub tokens, credit-card numbers, SSNs, connection strings) *before* they are ever sent to the AI. The bot also only analyzes **explicitly allowlisted servers and channels**.
@@ -25,7 +25,6 @@ An AI-powered Discord bot that gives context-aware grammar feedback to help user
 | AI | `openai` (configurable model, default `gpt-4o-mini`) |
 | Database | `mongoose` / `mongodb`, with a JSON-file fallback |
 | Testing | `jest` (98 tests) |
-| Deployment | PM2 (runs continuously in production on a VPS) |
 
 ## Architecture
 
@@ -48,8 +47,8 @@ scripts/migrate-from-python.js  # one-time migration from the original Python bo
 ## Engineering highlights
 
 - **Python → Node.js migration.** This bot began as a Python (`discord.py`) project and was re-architected into a service-oriented Node.js codebase, with a dedicated migration script (`scripts/migrate-from-python.js`) to carry existing user data across.
-- **Graceful degradation.** Both persistence and budget tracking detect whether MongoDB is available and transparently fall back to JSON, so a database outage never takes the bot down.
-- **Responsible AI cost control.** Every AI call is gated by a real-time budget check — a small but important production concern when an LLM sits on a hot path.
+- **Graceful degradation.** Both persistence and budget tracking detect whether MongoDB is available and transparently fall back to JSON, so the bot is designed to keep working without the database.
+- **Responsible AI cost control.** Every AI call is gated by a real-time budget check — a small but important concern when an LLM sits on a hot path.
 - **Safety first.** Sensitive-information filtering and strict server/channel allowlisting keep private data out of the AI pipeline.
 
 ## Getting started
